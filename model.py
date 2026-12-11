@@ -3,7 +3,7 @@ model.py — U-Net Architecture (Two Versions)
 =============================================
 PURPOSE: Define the model we train. Two options are provided:
 
-  1. LightUNet  — built from scratch in pure PyTorch (~500K parameters)
+  1. LightUNet  — built from scratch in pure PyTorch (~7.76M parameters)
                   Great for LEARNING because every layer is visible and explained.
                   Runs on CPU with minimal RAM. Use this to understand U-Net.
 
@@ -184,8 +184,8 @@ class LightUNet(nn.Module):
 
     Final: Conv1x1 → (1, 256, 256) raw logit mask
 
-    Total parameters: ~500K (vs 24M for ResNet34 U-Net)
-    RAM needed: ~200MB during training
+    Total parameters: 7,763,041 (~7.76M; vs ~24M for ResNet34 U-Net)
+    RAM needed: modest on CPU (unmeasured)
     """
 
     def __init__(self, in_channels=3, out_channels=1, features=(32, 64, 128, 256)):

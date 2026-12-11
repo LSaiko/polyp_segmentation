@@ -1,7 +1,7 @@
 # Run 2 — Tuned Configuration
 
 **Date:** Follow-up experiment  
-**Model:** LightUNet (same architecture, trained from scratch)  
+**Model:** LightUNet (same architecture, 7,763,041 parameters, trained from scratch)  
 **Hardware:** CPU only  
 **Dataset:** Same 80 synthetic images
 
@@ -41,7 +41,7 @@ Shifting to 70% Dice / 30% BCE is a common production choice for medical segment
 |---|---|---|---|
 | Best val IoU | 0.8796 | **0.8909** | **+0.0113** |
 | Best val Dice | 0.9354 | **0.9420** | **+0.0066** |
-| Min val Loss | 0.1967 | **0.1718** | **-0.0249** |
+| Min val Loss | 0.1967 | 0.4661 (epoch 12) | +0.2694 (not comparable: Run 1 loss is 0.5 BCE + 0.5 Dice, Run 2 is 0.3 BCE + 0.7 Dice) |
 | Best epoch | 7 of 8 | 8 of 13 | |
 
 ## Per-epoch training log
