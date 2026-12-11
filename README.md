@@ -166,7 +166,9 @@ Backpropagation computes "if I nudge this weight slightly, does loss go up or do
 |---|---|---|---|
 | Best val Dice | 0.9354 | 0.9420 | +0.0066 |
 | Best val IoU | 0.8796 | 0.8909 | +0.0113 |
-| Min val Loss | 0.1967 | 0.1718 | -0.0249 |
+| Min val Loss* | 0.1967 | 0.4661 | +0.2694 |
+
+*Not comparable across runs: Run 1 uses 0.5 BCE + 0.5 Dice, Run 2 uses 0.3 BCE + 0.7 Dice. Compare Dice/IoU instead.
 
 Key finding: Increasing the Dice loss weight from 0.5 to 0.7 had the largest single impact. Higher Dice weight produced masks with better boundary accuracy on smaller polyp regions — exactly the clinically important case.
 
@@ -193,7 +195,7 @@ All figures come from CPU runs of LightUNet on the 80-image *synthetic* Kvasir-S
 **Side-by-side**
 
 ![Run 1 vs Run 2 comparison report](comparison_report.png)
-*Validation loss, Dice and IoU per epoch for both runs, the hyperparameter table, a performance-delta bar chart, and three sample masks. Note: the figure's header reports Run 2 min val loss 0.4661 (delta -0.2694), while the tables in this README and COMPARISON.md report 0.1718 (the two runs use different loss weightings, so raw loss values are not directly comparable).*
+*Validation loss, Dice and IoU per epoch for both runs, the hyperparameter table, a performance-delta bar chart, and three sample masks. Note: the figure's Run 2 min val loss (0.4661) is correct and now matches the tables. However, its "Val loss -0.2694" delta tile and bar are stale/misleading: they plot the loss increase as an "improvement" even though the two runs use different loss weightings and are not comparable. The PNG was not regenerated (that would need retraining).*
 
 ---
 

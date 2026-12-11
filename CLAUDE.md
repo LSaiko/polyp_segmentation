@@ -16,5 +16,6 @@ U-Net polyp segmentation pipeline (PyTorch) with a FastAPI serving layer. Experi
 ## Notes
 - No automated tests exist; CI only builds the Docker image.
 - `data/`, `checkpoints/`, `logs/` are not tracked.
-- Keep docs consistent: `comparison_report.png` header shows Run 2 min val loss 0.4661, whereas docs say 0.1718.
+- Verified: Run 2 min val loss is 0.4661 (epoch 12, read from curves); the old 0.1718 in docs was wrong and is fixed. `comparison_report.png` is correct on 0.4661 but its "-0.2694" delta is stale/misleading (loss weights differ between runs, loss is not comparable) and it cannot be regenerated without retraining.
+- `LightUNet` has 7,763,041 parameters (~7.76M, counted analytically); the old "~500K" docstring was wrong and is fixed.
 - Branch + PR; do not push to main.

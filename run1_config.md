@@ -1,7 +1,7 @@
 # Run 1 — Baseline Configuration
 
 **Date:** Initial training run  
-**Model:** LightUNet (custom, ~7.7M parameters)  
+**Model:** LightUNet (custom, 7,763,041 parameters (~7.76M))  
 **Hardware:** CPU only  
 **Dataset:** 80 synthetic Kvasir-SEG-style images (64 train / 16 val)
 

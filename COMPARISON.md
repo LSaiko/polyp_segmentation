@@ -1,6 +1,6 @@
 # Experiment Comparison — Run 1 vs Run 2
 
-**Model:** LightUNet (custom U-Net, ~7.7M parameters)  
+**Model:** LightUNet (custom U-Net, 7,763,041 parameters (~7.76M))  
 **Task:** Binary polyp segmentation on colonoscopy images  
 **Dataset:** 80 synthetic Kvasir-SEG-style images (64 train / 16 val)  
 **Hardware:** CPU only  
@@ -13,9 +13,11 @@
 |---|---|---|---|
 | Best val IoU | 0.8796 | **0.8909** | **+1.13%** |
 | Best val Dice | 0.9354 | **0.9420** | **+0.66%** |
-| Min val Loss | 0.1967 | **0.1718** | **-12.7%** |
+| Min val Loss* | 0.1967 | 0.4661 | not comparable |
 | Epochs trained | 8 | 13 | +5 |
 | Best epoch | 7 | 8 | |
+
+*Run 2 min val loss is 0.4661 (epoch 12), read from the curves; an earlier version of these docs said 0.1718, which matches no point on the curves. The two runs use different BCE/Dice weightings, so raw loss values are not comparable across runs; use Dice/IoU.
 
 An IoU improvement of +0.0113 is meaningful in medical segmentation. On real Kvasir-SEG data, the difference between IoU 0.879 and 0.891 represents correctly segmenting the polyp boundary in cases the baseline model was getting wrong — directly relevant to clinical detection reliability.
 
@@ -73,7 +75,7 @@ Run 1 training loss at epoch 8 was 0.264 and still decreasing. Stopping there le
 ### Loss curves
 
 Run 1: steep initial drop, epoch 4 spike, recovery to 0.197  
-Run 2: steady decrease, no spike, plateau at 0.172
+Run 2: steady decrease, no spike, plateau at ~0.47 (min 0.4661; higher than Run 1 only because the loss weighting differs)
 
 The absence of the epoch 4 spike in Run 2 demonstrates that lower learning rate + larger batch size together produced more stable optimization.
 
